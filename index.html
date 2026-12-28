@@ -3,49 +3,122 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3Pods: Support</title>
+<title>3Pods: Your daily podcast dose</title>
+<meta name="description" content="3Pods picks three podcast episodes for you every day: one short, one medium, one long.">
 <link rel="preload" href="GeistMono.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 /* Geist Mono, SIL Open Font License: GeistMono-OFL.txt */
 @font-face { font-family: "Geist Mono"; src: url("GeistMono.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 :root { color-scheme: light dark; --paper: #f6f4ef; --ink: #1c1c1d; }
 @media (prefers-color-scheme: dark) { :root { --paper: #1a1a1b; --ink: #e3e0db; } }
-body { background: var(--paper); color: var(--ink); font: 16px/1.55 "Geist Mono", ui-monospace, Menlo, monospace; max-width: 42em; overflow-wrap: break-word; margin: 0 auto; padding: 32px 22px 64px; }
-h1, h2, h3 { font-weight: normal; line-height: 1.2; }
-h1 { font-size: 2em; } h2 { margin-top: 2em; border-top: 2px dotted; padding-top: 1em; } h3 { margin-bottom: 0; }
-p { margin-top: .3em; } a { color: inherit; }
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.55 "Geist Mono", ui-monospace, Menlo, monospace; max-width: 1080px; margin: 0 auto; padding: 28px 22px 48px; }
+header { border-bottom: 3px solid; padding-bottom: 14px; margin-bottom: 32px; }
+header p { margin: 0; } header p + p { opacity: .65; }
+main { display: grid; gap: 32px; }
+#mark { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+#mark svg { display: block; width: 100%; aspect-ratio: 1; }
+#mark:focus-visible { outline: 3px solid; outline-offset: 6px; }
+h1 { font-weight: normal; font-size: clamp(1.8rem, 8vw, 2.7rem); line-height: 1.15; margin: 0 0 .6em; }
+p { margin: 0 0 1.4em; }
+ul { list-style: none; margin: 0 0 1.4em; padding: 0; border-top: 1px solid; }
+li { display: flex; justify-content: space-between; border-bottom: 1px solid; padding: .5em 0; }
+.soon { background: var(--ink); color: var(--paper); text-align: center; padding: 1.1em; }
+a { color: inherit; text-underline-offset: .2em; } footer a { margin-right: 1em; line-height: 2; }
+.js section:not(.on) { display: none; }
+section + section { margin-top: 48px; } .js section { margin-top: 0; }
+@media (min-width: 800px) { main { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; } header { margin-bottom: 56px; } }
 </style>
 </head>
 <body>
-<h1>3Pods</h1>
-<p><a href="#de">Deutsch</a> · <a href="privacy.html">Privacy / Datenschutz</a></p>
-<h2 id="en">Support</h2>
-<h3>Questions or problems</h3>
-<p>Write to <a href="mailto:support3pods@icloud.com">support3pods@icloud.com</a>.</p>
-<h3>When do new episodes come?</h3>
-<p>Every morning at 6:00. If you do not want to wait, tap the three dots, then "Following" and "Show me three new ones".</p>
-<h3>How do I change topics or languages?</h3>
-<p>Tap the three dots at the top, then "Following".</p>
-<h3>My show is missing</h3>
-<p>Tap the three dots, then "Shows" and "Find a podcast". You can search by name or enter the address of its feed.</p>
-<h3>An episode does not play</h3>
-<p>Episodes come straight from the show's own host. If it does not answer, try again later.</p>
-<h3>You make one of the shows</h3>
-<p>If you do not want your show to appear in 3Pods, write to the address above and we will remove it.</p>
-<div lang="de">
-<h2 id="de">Hilfe</h2>
-<h3>Fragen oder Probleme</h3>
-<p>Schreib an <a href="mailto:support3pods@icloud.com">support3pods@icloud.com</a>.</p>
-<h3>Wann kommen neue Folgen?</h3>
-<p>Jeden Morgen um 6:00. Wenn du nicht warten willst, tippe auf die drei Punkte, dann auf „Themen“ und „Zeig mir drei neue“.</p>
-<h3>Wie ändere ich Themen oder Sprachen?</h3>
-<p>Tippe oben auf die drei Punkte, dann auf „Themen“.</p>
-<h3>Mein Podcast fehlt</h3>
-<p>Tippe auf die drei Punkte, dann auf „Podcasts“ und „Podcast suchen“. Du kannst nach dem Namen suchen oder die Adresse des Feeds eingeben.</p>
-<h3>Eine Folge spielt nicht</h3>
-<p>Die Folgen kommen direkt vom Anbieter des Podcasts. Antwortet er nicht, versuch es später noch einmal.</p>
-<h3>Du machst einen der Podcasts</h3>
-<p>Wenn dein Podcast nicht in 3Pods erscheinen soll, schreib an die Adresse oben, dann nehmen wir ihn heraus.</p>
+<header><p>3Pods</p><p id="tag">Your daily podcast dose</p></header>
+<main>
+<button id="mark" type="button" aria-label="Pause animation"><svg viewBox="0 0 30 30" shape-rendering="crispEdges" aria-hidden="true"></svg></button>
+<div>
+<section lang="en">
+<h1>Three episodes.<br>Every day.</h1>
+<p>Too many podcasts, too little time to choose? 3Pods picks three episodes for you every day, from the topics you like. Nothing more.</p>
+<ul><li><span>Short</span><span>up to 30 min</span></li><li><span>Medium</span><span>up to 1 h</span></li><li><span>Long</span><span>over 1 h</span></li></ul>
+<p>No account. No tracking.</p>
+<p class="soon">Coming soon to the App Store</p>
+<footer><a href="support.html">Support</a> <a href="privacy.html">Privacy</a> <a href="#de" hreflang="de">Deutsch</a><br><a href="mailto:support3pods@icloud.com">support3pods@icloud.com</a></footer>
+</section>
+<section lang="de">
+<h1>Drei Folgen.<br>Jeden Tag.</h1>
+<p>Zu viele Podcasts und keine Lust, lange zu suchen? 3Pods sucht dir jeden Tag drei Folgen zu deinen Themen aus. Mehr nicht.</p>
+<ul><li><span>Kurz</span><span>bis 30 Min.</span></li><li><span>Mittel</span><span>bis 1 Std.</span></li><li><span>Lang</span><span>über 1 Std.</span></li></ul>
+<p>Kein Konto. Kein Tracking.</p>
+<p class="soon">Bald im App Store</p>
+<footer><a href="support.html#de">Hilfe</a> <a href="privacy.html#de">Datenschutz</a> <a href="#en" hreflang="en">English</a><br><a href="mailto:support3pods@icloud.com">support3pods@icloud.com</a></footer>
+</section>
 </div>
+</main>
+<script>
+// The same marks as in the app (PixelArt.swift): SplitMix64, seeded with FNV-1a.
+const M = (1n << 64n) - 1n;
+function random(seed) {
+  let s = 0xcbf29ce484222325n;
+  for (const b of new TextEncoder().encode(seed)) s = ((s ^ BigInt(b)) * 0x100000001b3n) & M;
+  return upper => {
+    s = (s + 0x9E3779B97F4A7C15n) & M;
+    let z = s;
+    z = ((z ^ (z >> 30n)) * 0xBF58476D1CE4E5B9n) & M;
+    z = ((z ^ (z >> 27n)) * 0x94D049BB133111EBn) & M;
+    return Number((z ^ (z >> 31n)) % BigInt(upper));
+  };
+}
+const colors = ["#4A9FEA", "#F39A3D", "#F07BC8", "#3E8E55", "#F2CF2E", "#E8333A", "#A98BF0", "#2BB3AE", "#4B50D6", "#A6CE39", "#9C6B3D", "#B8338F"];
+const seed = "3", first = random(seed)(colors.length);
+function quarter(size, int) {
+  for (;;) {
+    const q = [];
+    let filled = 0, black = 0, cells = 0;
+    for (let a = 0; a < size; a++) {
+      q[a] = [];
+      for (let b = a; b < size; b++) {
+        const roll = int(100), v = roll < 40 ? 0 : roll < 75 ? 1 : 2;
+        q[a][b] = v; cells++;
+        if (v === 1) filled++;
+        if (v === 2) black++;
+      }
+    }
+    if (filled && black && filled + black < cells) return q;
+  }
+}
+const mark = document.getElementById("mark"), svg = mark.firstElementChild;
+function draw(step) {
+  const int = random(seed + "#" + step % 64), n = int(2) === 0 ? 5 : 6, q = quarter((n + 1) >> 1, int), c = 30 / n;
+  const color = colors[(first + step) % colors.length];
+  let out = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const a = Math.min(x, n - 1 - x), b = Math.min(y, n - 1 - y), v = q[Math.min(a, b)][Math.max(a, b)];
+    if (v) out += `<rect x="${x * c}" y="${y * c}" width="${c}" height="${c}" fill="${v === 1 ? color : "currentColor"}"/>`;
+  }
+  svg.innerHTML = out;
+}
+let step = 0, timer = null, german = false;
+function label() { mark.setAttribute("aria-label", timer ? (german ? "Animation anhalten" : "Pause animation") : (german ? "Animation abspielen" : "Play animation")); }
+function toggle() {
+  if (timer) { clearInterval(timer); timer = null; } else timer = setInterval(() => draw(++step), 1000);
+  label();
+}
+mark.addEventListener("click", toggle);
+draw(step);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) toggle();
+
+// One language at a time: the link's, else the browser's.
+function language() {
+  const wanted = location.hash.slice(1);
+  german = wanted === "de" || (wanted !== "en" && navigator.language.startsWith("de"));
+  document.documentElement.lang = german ? "de" : "en";
+  document.documentElement.classList.add("js");
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.lang === (german ? "de" : "en")));
+  document.getElementById("tag").textContent = german ? "Deine tägliche Podcast-Dosis" : "Your daily podcast dose";
+  document.title = "3Pods: " + document.getElementById("tag").textContent;
+  label();
+}
+addEventListener("hashchange", language);
+language();
+</script>
 </body>
 </html>
