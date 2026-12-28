@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3Pods: Privacy</title>
+<link rel="preload" href="GeistMono.ttf" as="font" type="font/ttf" crossorigin>
 <style>
+/* Geist Mono, SIL Open Font License: GeistMono-OFL.txt */
+@font-face { font-family: "Geist Mono"; src: url("GeistMono.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 :root { color-scheme: light dark; --paper: #f6f4ef; --ink: #1c1c1d; }
 @media (prefers-color-scheme: dark) { :root { --paper: #1a1a1b; --ink: #e3e0db; } }
-body { background: var(--paper); color: var(--ink); font: 18px/1.5 Georgia, serif; max-width: 38em; margin: 0 auto; padding: 32px 22px 64px; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.55 "Geist Mono", ui-monospace, Menlo, monospace; max-width: 42em; overflow-wrap: break-word; margin: 0 auto; padding: 32px 22px 64px; }
 h1, h2, h3 { font-weight: normal; line-height: 1.2; }
 h1 { font-size: 2em; } h2 { margin-top: 2em; border-top: 2px dotted; padding-top: 1em; } h3 { margin-bottom: 0; }
 p { margin-top: .3em; } a { color: inherit; }
